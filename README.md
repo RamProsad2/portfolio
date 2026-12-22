@@ -1,4 +1,4 @@
-<img width="1919" height="943" alt="image" src="https://github.com/user-attachments/assets/109b5cb1-67d4-4eea-9c18-281b398977ae" /># My Portfolio
+# My Portfolio
 Welcome to my portfolio website!
 
 ## Technologies Used
