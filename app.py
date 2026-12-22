@@ -4,13 +4,20 @@ from flask import Flask, render_template, redirect, url_for, session, request
 import requests
 
 app = Flask(__name__)
-# Generates a strong random key on startup (you can also set SECRET_KEY in env)
-app.secret_key = os.environ.get("SECRET_KEY", secrets.token_hex(32))
+
+# Use SECRET_KEY from env; fallback for local dev only
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-secret-change-me")
 
 # --- Yandex OAuth configuration ---
-YANDEX_CLIENT_ID = "8b22aac031f04393892dfaecb19e1971"
-YANDEX_CLIENT_SECRET = "cab0f433c2334a29977f822f1d49b263"
-YANDEX_REDIRECT_URI = "http://127.0.0.1:5000/callback"
+YANDEX_CLIENT_ID = os.environ.get(
+    "YANDEX_CLIENT_ID", "8b22aac031f04393892dfaecb19e1971"
+)
+YANDEX_CLIENT_SECRET = os.environ.get(
+    "YANDEX_CLIENT_SECRET", "cab0f433c2334a29977f822f1d49b263"
+)
+YANDEX_REDIRECT_URI = os.environ.get(
+    "YANDEX_REDIRECT_URI", "http://127.0.0.1:5000/callback"
+)
 
 YANDEX_AUTH_URL = "https://oauth.yandex.ru/authorize"
 YANDEX_TOKEN_URL = "https://oauth.yandex.ru/token"
@@ -65,7 +72,6 @@ def yandex_callback():
     if not code or state != session.pop('oauth_state', None):
         return "Invalid OAuth state or missing code", 400
 
-    # Exchange code for access token
     token_resp = requests.post(
         YANDEX_TOKEN_URL,
         data={
@@ -83,7 +89,6 @@ def yandex_callback():
     if not access_token:
         return f"Failed to get access token: {token_data}", 400
 
-    # Fetch user profile
     info_resp = requests.get(
         YANDEX_USERINFO_URL,
         params={'format': 'json'},
