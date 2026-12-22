@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ram Prosad Chandra Sutra Dhar — Software Engineering Student</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="{% if user %}is-logged-in{% endif %}">
+
+  <!-- Starry Background Canvas -->
+  <canvas id="starfield" class="starfield"></canvas>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <span class="brand-text">Ram Prosad</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about" class="nav-pill active">🏠 home</a>
+        <a href="#expertise">⚡ skills</a>
+        <a href="#projects">🗂 projects</a>
+        <a href="#auth" class="nav-cta">Sign In</a>
+      </div>
+      <span class="online-badge"><span class="dot"></span> online</span>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero {% if user %}magic-glow{% endif %}">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <div class="status-pill">
+          <span class="dot"></span>
+          Software Engineering Student · St. Petersburg State University
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm <span class="glow-green">Ram Prosad</span><br>
+          Chandra Sutra Dhar
+          {% if user %}
+            <span class="magic-badge">✨ Magic Active</span>
+          {% endif %}
+        </h1>
+
+        <p class="hero-tagline">STUDENT · DEVELOPER · PROBLEM SOLVER</p>
+
+        <p class="hero-subtitle">
+          Passionate about programming, web technologies, and turning ideas into clean, working software.
+          Currently studying Software Engineering at St. Petersburg State University.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-hero-primary">Explore My Work &rarr;</a>
+          <a href="#auth" class="btn-hero-ghost">
+            {% if user %}Manage Session{% else %}Connect Yandex{% endif %}
+          </a>
+        </div>
+
+        {% if user %}
+          <div class="logged-in-pill">
+            <span>Signed in as <strong>{{ user.name }}</strong>{% if user.email %} · {{ user.email }}{% endif %}</span>
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+          </div>
+        {% endif %}
+
+        <div class="hero-features">
+          <div class="feature-item">
+            <span class="f-icon">🎓</span>
+            <div>
+              <strong>UNIVERSITY</strong>
+              <span>St. Petersburg State University</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="f-icon">💻</span>
+            <div>
+              <strong>FOCUS</strong>
+              <span>Python · JavaScript · Flask</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="f-icon">🚀</span>
+            <div>
+              <strong>GOAL</strong>
+              <span>Build practical, useful solutions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="avatar-wrap">
+          <img src="{{ url_for('static', filename='pp.jpg') }}"
+               alt="Ram Prosad Chandra Sutra Dhar"
+               class="profile-photo {% if user %}logged-in-avatar{% endif %}">
+          {% if user %}
+            <span class="online-dot" title="Magic Active"></span>
+          {% endif %}
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-dots"><span></span><span></span><span></span> about.me</div>
+          <pre class="code-block">
+const student = {
+  name: "Ram Prosad",
+  role: "Software Engineering Student",
+  university: "St. Petersburg State University",
+  stack: ["Python", "JavaScript", "Flask"],
+  focus: "Practical digital solutions",
+  goal: "Learn, build, improve"
+};</pre>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Me — deeper, no repetition with hero -->
+  <section id="about" class="section container">
+    <div class="section-header">
+      <span class="section-tag">// 01 · ABOUT</span>
+      <h2>About Me</h2>
+    </div>
+    <div class="about-card">
+      <p>
+        I'm a Software Engineering student who genuinely enjoys the process of breaking down complex problems
+        and turning them into simple, reliable code. My interest in technology started with curiosity about how
+        things work behind the screen — and it has grown into a commitment to learning software development
+        properly: from algorithms and data structures to clean front-end design and back-end logic.
+      </p>
+      <p class="mb-0">
+        At university, I focus on building strong fundamentals while also exploring modern tools like Python, Flask,
+        and JavaScript through personal and team projects. Outside of class, I like experimenting with new ideas,
+        improving my projects step by step, and finding creative ways to apply technology to real-world problems.
+        I'm always open to learning from others, taking on new challenges, and growing as a developer.
+      </p>
+    </div>
+  </section>
+
+  <!-- Stack & Education -->
+  <section id="expertise" class="section container">
+    <div class="section-header">
+      <span class="section-tag">// 02 · BACKGROUND</span>
+      <h2>Tech Stack &amp; Education</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="info-box h-100">
+          <div class="box-icon">💻</div>
+          <h3>Technical Skills</h3>
+          <ul class="clean-list">
+            <li>
+              <span class="label">Languages</span>
+              <span class="value">Python, JavaScript</span>
+            </li>
+            <li>
+              <span class="label">Web Development</span>
+              <span class="value">HTML, CSS, Flask</span>
+            </li>
+            <li>
+              <span class="label">Data</span>
+              <span class="value">Analysis &amp; Visualization</span>
+            </li>
+          </ul>
+          <div class="tech-pills">
+            <span class="pill">Python</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">Flask</span>
+            <span class="pill">Git</span>
+            <span class="pill">Data Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="info-box h-100">
+          <div class="box-icon">🎓</div>
+          <h3>Education</h3>
+          <ul class="clean-list">
+            <li>
+              <span class="label">University</span>
+              <span class="value">Bachelor of Software Engineering — St. Petersburg State University</span>
+            </li>
+            <li>
+              <span class="label">Online Courses</span>
+              <span class="value">Algorithms &amp; Data Structures</span>
+            </li>
+            <li>
+              <span class="label">College</span>
+              <span class="value">BCIC College — Higher Secondary Certificate (HSC)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section container">
+    <div class="section-header center">
+      <span class="section-tag">// 03 · WORK</span>
+      <h2>&lt;/&gt; PROJECTS THAT SPEAK &lt;/&gt;</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a href="https://github.com/RamProsad2" target="_blank" class="project-card">
+          <div class="project-top">
+            <span class="project-icon">📦</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <h3>GitHub Profile</h3>
+          <p>Source code, repositories, and ongoing experiments.</p>
+          <div class="project-tags">
+            <span class="tag">Git</span>
+            <span class="tag">Open Source</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="https://github.com/spbu-coding-2023/trees-17" target="_blank" class="project-card">
+          <div class="project-top">
+            <span class="project-icon">🌳</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <h3>Binary Tree</h3>
+          <p>Data structures &amp; algorithm implementation in a team project.</p>
+          <div class="project-tags">
+            <span class="tag">Algorithms</span>
+            <span class="tag">Python / C++</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="http://ramprosad2.github.io/Gaming_World/" target="_blank" class="project-card">
+          <div class="project-top">
+            <span class="project-icon">🎮</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <h3>Gaming World ★</h3>
+          <p>Interactive web project exploring gaming content and UI.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JS</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authentication -->
+  <section id="auth" class="section container">
+    <div class="section-header">
+      <span class="section-tag">// 04 · ACCESS</span>
+      <h2>Account &amp; Authentication</h2>
+    </div>
+
+    <div class="auth-card {% if user %}magic-panel magic-glow{% endif %}">
+      {% if user %}
+        <div class="auth-logged-in">
+          <div class="sparkle-title">✨ Magic is active! ✨</div>
+          <p class="auth-desc">
+            You are logged in as <strong>{{ user.name }}</strong>{% if user.email %} ({{ user.email }}){% endif %}.
+          </p>
+          <p class="magic-panel-hint">Your Yandex profile is connected. Enjoy the sparkles!</p>
+          <a href="{{ url_for('logout') }}" class="btn btn-outline-danger mt-2">Logout</a>
+        </div>
+      {% else %}
+        <div class="auth-logged-out">
+          <h3>Login to profile</h3>
+          <p class="auth-desc">Sign in with Yandex OAuth to activate the magic experience ✨</p>
+
+          <div class="auth-buttons">
+            <a href="{{ url_for('yandex_login') }}" class="btn yandex-btn">
+              <span class="ya-mark">Я</span> Yandex OAuth
+            </a>
+            <a href="https://Facebook.com/ramprosad.dibosh" class="btn btn-outline-light" target="_blank">Facebook</a>
+            <a href="https://vk.com/id757408051" class="btn btn-outline-light" target="_blank">VK</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>Contact Information</h3>
+        <ul class="footer-list">
+          <li>📞 <a href="tel:+79213545315">+7 (921) 354-5315</a></li>
+          <li>✈️ <a href="https://t.me/Ram_prosad" target="_blank">@Ram_prosad</a></li>
+          <li>✉️ <a href="mailto:st113195@student.spbu.ru">st113195@student.spbu.ru</a></li>
+        </ul>
+      </div>
+      <p class="copyright">© 2026 Ram Prosad Chandra Sutra Dhar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Starfield + Magic Sparkles Script -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let w, h;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = [];
+        const count = Math.floor((w * h) / 9000);
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.4 + 0.3,
+            alpha: Math.random() * 0.7 + 0.2,
+            speed: Math.random() * 0.15 + 0.03
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.alpha += (Math.random() - 0.5) * 0.03;
+          s.alpha = Math.max(0.15, Math.min(0.9, s.alpha));
+          s.y += s.speed;
+          if (s.y > h) s.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(160, 255, 200, ${s.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+  </script>
+
+  {% if user %}
+  <script>
+    function createSparkle() {
+      const sparkle = document.createElement("div");
+      sparkle.className = "magic-sparkle";
+      sparkle.textContent = ["✨", "⭐", "🌟", "💫"][Math.floor(Math.random() * 4)];
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = Math.random() * 100 + "vh";
+      sparkle.style.animationDuration = (Math.random() * 1 + 1) + "s";
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1500);
+    }
+    setInterval(createSparkle, 850);
+    window.addEventListener("load", () => {
+      for (let i = 0; i < 10; i++) setTimeout(createSparkle, i * 100);
+    });
+  </script>
+  {% endif %}
+</body>
+</html>
